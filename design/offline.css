@@ -1,0 +1,21 @@
+.offline-settings{max-width:55rem;margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid #d4ddd8;text-align:left}.offline-settings summary{cursor:pointer;font-weight:700;color:#17695b;padding:.5rem 0}.offline-settings p{line-height:1.55}.offline-actions{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem}.offline-actions button{min-height:44px}.offline-state{font-weight:600;color:#234c43}.offline-banner{max-width:1160px;margin:0 auto;padding:12px 24px;background:#fff0cc;border-bottom:1px solid #e4cc92;color:#614712;font-size:.9rem;line-height:1.5}.offline-banner[hidden]{display:none}
+.offline-banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.offline-update-link{display:inline-flex;align-items:center;min-height:44px;color:#763a22;font-weight:700;text-underline-offset:3px}.offline-update-link[hidden]{display:none}
+
+.offline-settings > summary, .offline-settings .offline-help > summary {
+ box-sizing: border-box;
+ min-height: 44px;
+ align-content: center;
+}
+.offline-settings .offline-state { margin: 4px 0 8px; }
+.offline-actions [data-offline-save] {
+ min-height: 48px;
+ padding: 8px 16px;
+ border: 1px solid #12392e;
+ border-radius: 12px;
+ background: #12392e;
+ color: #fff;
+ font-weight: 700;
+}
+.offline-actions [data-offline-save]:disabled { opacity: .6; }
+.offline-help { margin-top: 6px; }
+.offline-help p { margin: 6px 0 12px; }

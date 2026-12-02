@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocalWink · Neue Version</title>
+<style>body{margin:0;background:#fcf7ee;color:#263d43;font:17px/1.6 system-ui,sans-serif}main{max-width:38rem;margin:10vh auto;padding:24px}h1{font:2.5rem/1.1 Georgia,serif}a{color:#93442d}button{font:inherit;min-height:44px;padding:10px 18px;background:#93442d;color:white;border:0;border-radius:10px;cursor:pointer}[hidden]{display:none}#result{font-weight:600}</style></head>
+<body><main><p>LOCALWINK</p><h1 data-en="Opening the new version.">Die neue Version wird geöffnet.</h1><p data-en="Your saved notes, places, photos and settings are kept.">Deine gespeicherten Notizen, Orte, Fotos und Einstellungen bleiben erhalten.</p><p id="result" role="status" data-en="Checking version …">Version wird geprüft …</p><button id="retry" type="button" hidden data-en="Try again">Erneut versuchen</button><p><a id="back" href="design/reise.html" data-en="Back to prices">Zurück zur Preisübersicht</a></p><noscript data-en="Please enable JavaScript and open this page again.">Bitte aktiviere JavaScript und öffne diese Seite erneut.</noscript></main>
+<script>
+const currentUrl=new URL(location.href);let savedLanguage=null,returnLanguage=null;
+try{savedLanguage=localStorage.getItem('localwink-language-v1');}catch{}
+try{returnLanguage=new URL(currentUrl.searchParams.get('return'),location.href).searchParams.get('lang');}catch{}
+const explicitLanguage=currentUrl.searchParams.get('lang');
+const pageLanguage=[explicitLanguage,returnLanguage,savedLanguage].find(value=>['de','en'].includes(value))||'de';
+const english={"Zur Preisübersicht":"Back to prices","Zurück zur Preisübersicht":"Back to prices","Erneut versuchen":"Try again","LocalWink · Neue Version":"LocalWink · New version","Die neue Version wird geöffnet.":"Opening the new version.","Deine gespeicherten Notizen, Orte, Fotos und Einstellungen bleiben erhalten.":"Your saved notes, places, photos and settings are kept.","Version wird geprüft …":"Checking version …","Bitte aktiviere JavaScript und öffne diese Seite erneut.":"Please enable JavaScript and open this page again.","Die neue Version konnte nicht vollständig geladen werden. Prüfe deine Verbindung und versuche es erneut.":"The new version could not be fully downloaded. Check your connection and try again.","Die neue Version wird vollständig geladen …":"Downloading the complete new version …","Bitte speichere offene Eingaben und schließe andere LocalWink-Tabs oder die Home-Screen-App. Diese Seite öffnet die neue Version danach automatisch.":"Please save unfinished entries and close other LocalWink tabs or the Home Screen app. This page will then open the new version automatically.","Die neue Version wird vorbereitet …":"Preparing the new version …","Die Version konnte nicht geprüft werden. Prüfe deine Internetverbindung. Deine gespeicherten Daten wurden nicht verändert.":"The version could not be checked. Check your internet connection. Your saved data has not been changed."};
+const text=value=>pageLanguage==='en'?(english[value]||value):value;
+document.documentElement.lang=pageLanguage;document.title=text(document.title);
+if(pageLanguage==='en')for(const element of document.querySelectorAll('[data-en]'))element.textContent=element.getAttribute('data-en');
+
+(async()=>{
+ const result=document.getElementById('result'),retry=document.getElementById('retry'),back=document.getElementById('back');
+ const scope=new URL('design/',location.href).href,script=new URL('offline-sw.js',scope).href;
+ let target=new URL('reise.html',scope);
+ try{
+  const candidate=new URL(new URL(location.href).searchParams.get('return')||target.href,location.href);
+  if(['leicht.html','reise.html','orte.html','notizen.html','meine-beitraege.html'].some(page=>candidate.origin+candidate.pathname===new URL(page,scope).href))target=candidate;
+ }catch{}
+ if(['de','en'].includes(explicitLanguage)||pageLanguage==='en')target.searchParams.set('lang',pageLanguage);
+ back.href=target.href;
+ let timer=null;
+ async function start(){
+  clearTimeout(timer);retry.hidden=true;result.textContent=text('Version wird geprüft …');
+  try{
+   if(!('serviceWorker' in navigator))throw Error('unsupported');
+   const reg=await navigator.serviceWorker.getRegistration(scope);
+   if(!reg){location.replace(target.href);return;}
+   if(reg.scope!==scope||![reg.active,reg.waiting,reg.installing].some(w=>w?.scriptURL===script))throw Error('foreign');
+   let installing=reg.installing||reg.waiting;
+   await reg.update();
+   function check(){
+    if(reg.installing||reg.waiting)installing=reg.installing||reg.waiting;
+    if(installing?.state==='redundant'){
+     result.textContent=text('Die neue Version konnte nicht vollständig geladen werden. Prüfe deine Verbindung und versuche es erneut.');retry.hidden=false;return;
+    }
+    if(reg.installing){result.textContent=text('Die neue Version wird vollständig geladen …');}
+    else if(reg.waiting){result.textContent=text('Bitte speichere offene Eingaben und schließe andere LocalWink-Tabs oder die Home-Screen-App. Diese Seite öffnet die neue Version danach automatisch.');}
+    else if(reg.active?.state==='activated'){location.replace(target.href);return;}
+    else result.textContent=text('Die neue Version wird vorbereitet …');
+    timer=setTimeout(check,1000);
+   }
+   check();
+  }catch{
+   result.textContent=text('Die Version konnte nicht geprüft werden. Prüfe deine Internetverbindung. Deine gespeicherten Daten wurden nicht verändert.');retry.hidden=false;
+  }
+ }
+ retry.addEventListener('click',start);
+ await start();
+})();
+</script></body></html>

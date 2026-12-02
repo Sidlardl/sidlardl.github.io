@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>LocalWink · Community</title>
+  <link rel="stylesheet" href="leicht.css">
+  <link rel="stylesheet" href="site-nav.css">
+  <link rel="stylesheet" href="localwink-ui.css">
+  <link rel="stylesheet" href="community-social.css">
+</head>
+<body data-ui-page="community">
+  <a class="skip" href="#content" data-text="skip">Zum Inhalt</a>
+  <header class="shell site-header">
+    <a class="brand" href="leicht.html" aria-label="LocalWink"><img class="brand-image" src="assets/brand/localwink-w.webp" width="420" height="59" alt=""></a>
+    <nav class="site-nav" data-site-nav aria-label="Hauptnavigation"></nav>
+  </header>
+  <main id="content" class="shell social-shell">
+    <header class="social-intro">
+      <a id="back" class="social-back" href="konto.html" data-text="profile">Mein Profil</a>
+      <h1 id="title" data-text="community">Community</h1>
+      <p data-text="intro">Fragen und Tipps für deine nächste Reise.</p>
+      <div class="social-actions">
+        <button id="compose" type="button" class="social-primary" data-text="newPost">Beitrag schreiben</button>
+        <button id="presence-control" type="button" class="social-control" data-text="presence">Gerade vor Ort</button>
+      </div>
+      <p id="presence-summary" class="social-context" hidden></p>
+    </header>
+    <p id="status" class="social-status" role="status" aria-live="polite"></p>
+    <div class="social-layout">
+      <section class="social-feed" aria-label="Community">
+        <nav class="social-segment" id="scope" aria-label="Community-Ansicht">
+          <button type="button" data-scope="all" aria-pressed="true" data-text="all">Entdecken</button>
+          <button type="button" data-scope="following" aria-pressed="false" data-text="following">Gefolgt</button>
+          <button type="button" data-scope="saved" aria-pressed="false" data-text="saved">Gespeichert</button>
+        </nav>
+        <div class="social-filters">
+          <label><span data-text="city">Ort</span><select id="city"></select></label>
+          <label><span data-text="topic">Thema</span><select id="topic"></select></label>
+        </div>
+        <div id="follow-filters" class="social-actions" hidden></div>
+        <p id="activity-context" class="social-context" hidden></p>
+        <section id="nearby-people" class="social-panel" hidden></section>
+        <details id="supporters" class="social-panel supporters-panel" hidden>
+          <summary><strong data-text="supporters">Top 10 Unterstützer</strong><span data-text="last30Days">Letzte 30 Tage</span></summary>
+          <div class="supporters-body">
+            <p class="social-card-meta" data-text="supporterBasis">Freigegebene Bewertungen, Beiträge und Preisupdates zählen je einmal.</p>
+            <ol id="supporter-list" class="supporter-list" aria-label="Rangliste"></ol>
+            <p id="supporter-status" class="social-card-meta" role="status"></p>
+          </div>
+        </details>
+        <div id="feed" class="social-cards" aria-busy="true"></div>
+        <button id="more" class="social-control" type="button" hidden data-text="more">Mehr anzeigen</button>
+      </section>
+      <aside class="social-sidebar" id="personal" hidden>
+        <section class="social-panel">
+          <div class="social-panel-title">
+            <h2 data-text="yourCommunity">Dein Community-Profil</h2>
+            <button type="button" id="edit-name" class="social-quiet" data-text="editName">Profilname ändern</button>
+          </div>
+          <p id="public-name"></p>
+          <div id="supporter-setting" class="supporter-setting" hidden>
+            <label><input id="supporter-opt-in" type="checkbox" aria-describedby="supporter-setting-note">
+              <span data-text="supporterOptIn">In der Top 10 sichtbar sein</span>
+            </label>
+            <p class="social-card-meta" id="supporter-setting-note" data-text="supporterSettingNote">Nur Profilname und Anzahl deiner Beiträge. Jederzeit abstellbar.</p>
+          </div>
+          <h3 data-text="badges">Deine Reisestempel</h3>
+          <div id="badges" class="social-stamps"></div>
+          <details id="your-posts"><summary data-text="yourPosts">Deine Beiträge</summary><div id="own-feed"></div></details>
+          <a id="submit-price" class="social-quiet" href="beitrag.html" data-text="shareFind">Preis oder Ort beitragen</a>
+        </section>
+      </aside>
+    </div>
+    <noscript><p>Für die interaktive Community brauchst du JavaScript. / Enable JavaScript to use the community.</p></noscript>
+  </main>
+  <dialog id="sheet" class="social-sheet" aria-labelledby="sheet-title">
+    <div class="social-sheet-top">
+      <h2 id="sheet-title"></h2>
+      <button type="button" id="sheet-close" class="social-close" aria-label="Schließen">×</button>
+    </div>
+    <div id="sheet-body"></div>
+    <p id="sheet-error" role="alert"></p>
+  </dialog>
+  <footer class="shell localwink-footer social-footer"><a id="privacy" href="datenschutz.html#community" data-text="privacy">Datenschutz</a><a id="lang" href="?lang=en" lang="en">English</a></footer>
+  <script type="module" src="community-social.mjs?v=2"></script>
+  <script type="module" src="site-nav.mjs"></script>
+</body>
+</html>

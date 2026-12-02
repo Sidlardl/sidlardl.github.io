@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>LocalWink · Wohin passt dein Urlaub?</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="site-nav.css">
+  <link rel="stylesheet" href="reiseradar.css">
+  <script>document.documentElement.classList.add('localwink-js');</script>
+<link rel="stylesheet" href="localwink-ui.css">
+</head>
+<body data-ui-page="reiseradar">
+  <a class="radar-skip" href="#radar-main" data-text="skip">Zum Inhalt</a>
+  <header class="radar-header radar-shell site-header">
+    <a id="radar-home" class="brand" href="leicht.html" aria-label="LocalWink"><img class="brand-image" src="assets/brand/localwink-w.webp" width="420" height="59" alt="LocalWink"></a>
+    <nav class="site-nav" data-site-nav aria-label="Hauptnavigation">
+      <a href="reiseradar.html" aria-current="page">Reise planen</a><a href="leicht.html?bereich=activities">Aktivitäten</a><a href="leicht.html">Preise vor Ort</a><a href="klima.html">Klima</a><a class="site-nav-account" href="konto.html">Profil</a>
+    </nav>
+    <label class="radar-language"><span class="sr-only" data-text="language">Sprache</span>
+      <select id="radar-language"><option value="de">DE</option><option value="en">EN</option></select>
+    </label>
+  </header>
+
+  <main class="radar-shell" id="radar-main">
+    <div class="radar-intro">
+      <h1 data-text="title">Reise planen</h1>
+      <p id="radar-filter-context"></p>
+    </div>
+
+    <aside id="radar-external-place" class="external-place-preview" hidden></aside>
+    <div class="radar-discovery">
+          <form id="radar-search-form" role="search" class="radar-search">
+            <label>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              <span class="sr-only" data-text="search">Land oder Stadt suchen</span>
+              <input id="radar-search" type="search" placeholder="Land oder Stadt suchen" autocomplete="off">
+            </label>
+          </form>
+      <button id="radar-filter-toggle" type="button" aria-controls="radar-filter-panel" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m5 0h6M4 17h10m5 0h1"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg>
+        <span data-text="filterTrip">Filter</span>
+      </button>
+    </div>
+    <div id="radar-filter-panel" hidden>
+    <div id="radar-controls" class="radar-journey">
+      <div class="radar-flight">
+        <label><span data-text="departure">Abflug</span><select id="radar-origin"><option value="FRA">Frankfurt</option></select></label>
+        <label><span data-text="flightLimit">Max. Direktflug</span><select id="radar-max"><option value="0">Beliebig</option></select></label>
+      </div>
+      <div class="radar-season">
+        <label for="radar-month" data-text="month">Reisemonat</label>
+        <output id="radar-month-label" for="radar-month"></output>
+        <input id="radar-month" type="range" min="1" max="12" step="1" value="11">
+      </div>
+      <details class="radar-filters" id="radar-filters">
+        <summary data-text="moreFilters">Weitere Filter</summary>
+        <div class="radar-filter-fields">
+          <form id="radar-airport-form" class="radar-airport-form" role="search">
+            <label><span data-text="airportSearch">Abflughafen suchen</span><input id="radar-airport-search" type="search" maxlength="40" autocomplete="off"></label>
+            <ul id="radar-airport-results" hidden></ul>
+            <p id="radar-airport-status" role="status" hidden></p>
+          </form>
+          <label><span data-text="flightMin">Min. Direktflug</span><select id="radar-min"></select></label>
+          <label><span data-text="tempPref">Lufttemperatur</span><select id="radar-temperature"></select></label>
+          <label class="radar-check"><input type="checkbox" id="radar-family"><span data-text="family">Mit Kindern</span></label>
+          <label class="radar-check"><input type="checkbox" id="radar-halal"><span data-text="halal">Halal-Angebote</span></label>
+          <button class="radar-secondary" id="radar-nearby" type="button" data-text="nearby">Flughafen in meiner Nähe</button>
+          <button class="radar-secondary" id="radar-reset" type="button" data-text="reset">Filter zurücksetzen</button>
+          <p id="radar-location-status" role="status"></p>
+        </div>
+      </details>
+    </div>
+    </div>
+
+    <section class="radar-workspace" aria-labelledby="radar-results-title">
+      <div class="radar-map-column">
+        <div class="radar-toolbar">
+          <div class="radar-segment" id="radar-modes" role="group" aria-label="Angaben auf der Karte">
+            <button type="button" data-mode="flight" aria-pressed="false" data-text="flight">Flugzeit</button>
+            <button type="button" data-mode="weather" aria-pressed="true" data-text="weather">Klima</button>
+            <button type="button" data-mode="budget" aria-pressed="false" data-text="budget">Budget</button>
+          </div>
+          <div class="radar-segment radar-view" id="radar-views" role="group" aria-label="Ansicht">
+            <button type="button" data-view="map" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span data-text="mapView">Karte</span></button>
+            <button type="button" data-view="list" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-text="listView">Liste</span></button>
+          </div>
+        </div>
+        <div id="radar-budget-status" class="radar-budget-notice" hidden>
+          <p id="radar-no-budget" role="status"></p>
+          <button type="button" id="radar-budget-example" class="radar-secondary" hidden></button>
+        </div>
+        <section class="travel-budget" id="radar-trip-budget" hidden aria-labelledby="radar-trip-details-title">
+          <form>
+            <details id="radar-trip-details">
+              <summary>
+                <span id="radar-trip-details-title" class="sr-only" data-budget-copy="profile">Reiseprofil</span>
+                <span class="travel-budget-summary-profile"></span>
+                <span class="travel-budget-edit" data-budget-copy="edit">Ändern</span>
+              </summary>
+              <div class="travel-budget-details-body">
+                <div class="travel-budget-fields travel-budget-profile">
+                  <label class="radar-field"><span data-budget-copy="days">Reisetage</span><input type="number" name="days" min="1" max="90" step="1" value="8" inputmode="numeric" required></label>
+                  <label class="radar-field"><span data-budget-copy="adults">Erwachsene</span><select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+                </div>
+                <p class="travel-budget-total" role="status"></p>
+                <p class="radar-coverage" data-text="tripScope">Unverbindliche Budgetschätzung</p>
+                <p class="travel-budget-context"></p>
+                <div class="travel-budget-fields">
+                  <label class="radar-field travel-budget-city"><span data-budget-copy="destination">Reiseziel</span><select name="city"></select></label>
+                  <label class="radar-field"><span data-budget-copy="children">Kinder</span><select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+                </div>
+                <div class="travel-budget-ages"></div>
+                <details class="travel-budget-options">
+                  <summary data-budget-copy="options">Zimmer, Verpflegung &amp; Ferien</summary>
+                  <div class="travel-budget-fields">
+                    <label class="radar-field"><span data-budget-copy="rooms">Zimmer</span><select name="rooms"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+                    <label class="radar-field"><span data-budget-copy="level">Hotelniveau</span>
+                      <select name="level"><option value="budget" data-budget-copy="budget">Budget</option><option value="mid" data-budget-copy="mid">Mittel</option><option value="comfort" data-budget-copy="comfort">Komfort</option></select>
+                    </label>
+                    <label class="radar-field"><span data-budget-copy="period">Reisezeit</span>
+                      <select name="period"><option value="any" data-budget-copy="anyPeriod">Noch offen</option><option value="holidays" data-budget-copy="holidays">In den Schulferien</option><option value="off" data-budget-copy="off">Außerhalb der Schulferien</option></select>
+                    </label>
+                  </div>
+                  <label class="travel-budget-breakfast"><input type="checkbox" name="breakfast"><span data-budget-copy="breakfast">Frühstück im Hotelpreis enthalten</span></label>
+                </details>
+                <details class="travel-budget-own">
+                  <summary data-budget-copy="ownPrices">Eigene Preise eintragen (EUR)</summary>
+                  <div class="travel-budget-fields">
+                    <label class="radar-field"><span data-budget-copy="ownFlight">Flug für alle inkl. Gepäck</span><input name="flight" inputmode="decimal"></label>
+                    <label class="radar-field"><span data-budget-copy="ownHotel">Alle Zimmer pro Nacht</span><input name="hotel" inputmode="decimal"></label>
+                    <label class="radar-field"><span data-budget-copy="ownMeals">Essen für alle pro Tag</span><input name="meals" inputmode="decimal"></label>
+                  </div>
+                </details>
+                <details class="travel-budget-prices">
+                  <summary data-budget-copy="prices">Teilpreise &amp; Quellen</summary>
+                  <dl class="travel-budget-breakdown"></dl>
+                </details>
+                <p class="travel-budget-note"></p>
+              </div>
+            </details>
+          </form>
+        </section>
+        <div class="radar-map-region">
+          <div class="radar-context">
+            <p id="radar-context-text"></p>
+            <div class="radar-segment radar-metric" id="radar-weather-metric" role="group" aria-label="Klimawert">
+              <button type="button" data-metric="air" aria-pressed="true" data-text="air">Luft</button>
+              <button type="button" data-metric="sea" aria-pressed="false" data-text="sea">Meer</button>
+            </div>
+            <label class="radar-currency" id="radar-currency-field" hidden><span class="sr-only" data-text="currency">Vergleichswährung</span><select id="radar-currency"></select></label>
+          </div>
+          <div class="radar-map-frame" id="radar-map-frame" hidden>
+            <div id="radar-map" role="region" aria-label="Interaktive Weltkarte"></div>
+            <div class="radar-map-actions">
+              <button type="button" id="radar-world" data-text="world">Weltansicht</button>
+            </div>
+            <div class="radar-map-feedback"><p id="radar-map-status" role="status" hidden></p><button type="button" id="radar-map-retry" hidden data-text="retry">Erneut laden</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="radar-results-column">
+        <h2 id="radar-results-title" class="sr-only" data-text="destinations">Reiseziele</h2>
+        <div id="radar-spot" class="radar-spot" hidden></div>
+        <section id="radar-result-area" aria-labelledby="radar-list-title" class="radar-result-area">
+          <div class="radar-list-heading">
+            <h3 id="radar-list-title" tabindex="-1" data-text="destinations">Reiseziele</h3>
+            <span id="radar-count" role="status" aria-live="polite"></span>
+          </div>
+          <p id="radar-estimate-notice" class="radar-coverage" data-text="tripScope" hidden>Unverbindliche Budgetschätzung</p>
+          <p id="radar-coverage" class="radar-coverage" role="status"></p>
+          <p id="radar-budget-basis" class="radar-budget-basis" tabindex="-1" hidden></p>
+          <div id="radar-budget-duration" class="radar-budget-duration" hidden>
+            <p id="radar-budget-duration-text"></p>
+            <button type="button" id="radar-budget-duration-switch" class="radar-secondary" aria-describedby="radar-budget-duration-text"></button>
+          </div>
+          <div id="radar-list-controls">
+            <label class="radar-sort"><span data-text="order">Sortierung</span><select id="radar-sort"></select></label>
+          </div>
+          <p id="radar-empty" hidden></p>
+          <ul id="radar-results" class="radar-results"></ul>
+          <button type="button" id="radar-more" class="radar-secondary radar-more" hidden data-text="showMore">Mehr Ziele anzeigen</button>
+          <details id="radar-gaps" class="radar-gaps" hidden>
+            <summary id="radar-gap-count"></summary>
+            <ul id="radar-gap-list"></ul>
+          </details>
+        </section>
+      </div>
+    </section>
+    <p id="radar-error" class="radar-error" role="status" hidden></p>
+    <noscript><p>Für Flugzeitfilter und die Karte wird JavaScript benötigt.</p><p><a href="ziele-ohne-js.html">Reiseziele und belegte Preisbeispiele</a> · <a href="ziele-ohne-js-en.html" lang="en">English</a></p></noscript>
+  </main>
+  <footer class="radar-shell radar-footer"><a id="radar-climate" href="klima.html">Klimatabelle</a><a id="radar-original" href="finden.html" data-text="original">Klassische Suche</a></footer>
+  <script type="module">
+    async function start() {
+      try { await import('./reiseradar-preview.mjs'); }
+      catch (error) {
+        if (!(error instanceof TypeError) || !/module|import|fetch/i.test(error.message)) throw error;
+        await import('./reiseradar-preview.mjs?retry=1');
+      }
+    }
+    start().catch(error => {
+      console.error('LocalWink map preview failed', error);
+      const message = document.getElementById('radar-error');
+      message.hidden = false;
+      message.textContent = new URLSearchParams(location.search).get('lang') === 'en'
+        ? 'The preview could not load. Reload the page or use classic search.'
+        : 'Die Vorschau konnte nicht geladen werden. Lade die Seite neu oder nutze die klassische Suche.';
+    });
+  </script>
+  <script type="module" src="site-nav.mjs"></script>
+</body>
+</html>

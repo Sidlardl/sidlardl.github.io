@@ -1,0 +1,364 @@
+.climate-shell {
+  width: min(calc(100% - 36px), 1080px);
+}
+
+#climate {
+  margin-top: 31px;
+  margin-bottom: 48px;
+}
+
+#climate h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+.climate-picker {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  margin-bottom: 22px;
+  max-width: 330px;
+  font-size: .83rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.climate-picker input {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 38px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.climate-picker-control { position: relative; }
+.climate-picker-control::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 18px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+#climate-popup {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  z-index: 5;
+  max-height: min(18rem, 42vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface, #fff);
+  box-shadow: 0 8px 20px rgba(0,0,0,.09);
+}
+#climate-options { padding: 4px; margin: 0; list-style: none; }
+#climate-options:empty { padding: 0; }
+#climate-options [role="option"], #climate-empty {
+  padding: 11px 9px;
+  margin: 0;
+  font-size: .93rem;
+  color: var(--ink);
+}
+#climate-options [role="option"] { min-height: 44px; border-radius: 6px; cursor: pointer; }
+#climate-options [aria-selected="true"] { font-weight: 680; }
+#climate-options [role="option"]:hover, #climate-options [data-active="true"] { background: var(--soft); }
+
+.climate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "photo" "table" "advice";
+  gap: 24px;
+}
+
+.climate-photo {
+  grid-area: photo;
+  margin: 0;
+}
+
+
+.climate-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(133px, 42vw, 204px);
+  border-radius: 13px;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+
+.climate-photo figcaption {
+  margin-top: 6px;
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.climate-photo a {
+  color: inherit;
+}
+
+.climate-grid h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.climate-description {
+  margin: 0 0 13px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.climate-months {
+  grid-area: table;
+  min-width: 0;
+}
+
+.climate-months table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.climate-months th,
+.climate-months td {
+  padding: 9px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+
+.climate-months thead th {
+  vertical-align: top;
+  background: var(--soft);
+  color: var(--green);
+}
+
+.climate-months th:first-child {
+  width: 27%;
+  text-align: left;
+  padding-left: 12px;
+}
+
+.climate-months th:last-child,
+.climate-months td:last-child {
+  padding-right: 12px;
+}
+
+.climate-months thead th:first-child {
+  border-top-left-radius: 11px;
+}
+
+.climate-months thead th:last-child {
+  border-top-right-radius: 11px;
+}
+
+.climate-months thead small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.climate-months tbody th {
+  font-weight: 600;
+}
+
+.climate-months tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.climate-sources {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.climate-sources summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+}
+
+.climate-sources summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.climate-sources[open] summary::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.climate-sources ul {
+  display: grid;
+  gap: 15px;
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.climate-sources p {
+  margin: 3px 0;
+}
+
+.climate-advice {
+  grid-area: advice;
+  display: grid;
+  align-content: start;
+  gap: 17px;
+  padding: 18px;
+  background: var(--soft);
+  border-radius: 13px;
+}
+
+.climate-advice p {
+  margin: 0;
+  font-size: .93rem;
+  line-height: 1.5;
+  color: var(--green);
+}
+
+#climate-guide-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .82rem;
+}
+
+.climate-shell :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 760px) {
+  .climate-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "table photo" "table advice";
+    gap: 20px 30px;
+    align-items: start;
+  }
+
+  .climate-photo img {
+    height: clamp(170px, 21vw, 230px);
+  }
+
+  .climate-months td,
+  .climate-months th {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+@media (max-width: 759px) {
+  .climate-picker { margin-bottom: 15px; }
+  .climate-grid { gap: 14px; }
+  .climate-photo img { height: clamp(90px, 28vw, 124px); }
+  .climate-months th,
+  .climate-months td { padding-inline: 6px; }
+}
+
+@media (min-width: 361px) and (max-width: 759px) {
+  .climate-months th:first-child { width: 26%; }
+  .climate-months thead th:nth-child(2) { width: 30%; }
+  .climate-months thead th:nth-child(2) small { white-space: nowrap; }
+}
+
+@media (max-width: 360px) {
+  .climate-months table {
+    font-size: .8rem;
+  }
+
+  .climate-months th,
+  .climate-months td {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .climate-months th:last-child,
+  .climate-months td:last-child {
+    padding-right: 6px;
+  }
+
+  .climate-months th:first-child {
+    width: 30%;
+  }
+
+  .climate-months th:last-child {
+    width: 28%;
+  }
+}
+
+.climate-grid[data-photo="false"] { grid-template-areas: "table" "advice"; }
+#climate-guide-source[hidden] { display: none; }
+@media (min-width: 760px) {
+  .climate-grid[data-photo="false"] { grid-template-areas: "table advice"; grid-template-rows: auto; }
+}
+
+.climate-track {
+  position: relative;
+  display: block;
+  width: min(calc(100% - 4px),8rem);
+  height: 5px;
+  margin: 6px 2px 2px auto;
+  border-radius: 4px;
+}
+.climate-track-air {
+  background: linear-gradient(90deg,#2b6cb0,#66addb 44%,#9ccce1 51%,#f2ca52 54%,#edb83d 69%,#eb8b4e 74%,#bd4038 91%,#9d3033);
+}
+.climate-track-water {
+  background: linear-gradient(90deg,#2b6cb0,#65b2df 43%,#9ccce1 50%,#f2ca52 53%,#edb83d 66%,#f29d54 70%,#d55748);
+}
+.climate-track > span {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 13px;
+  transform: translate(-50%,-50%);
+  background: var(--ink);
+  box-shadow: -1px 0 #fff, 1px 0 #fff;
+}
+
+.climate-rain-reading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+.climate-rain-meter {
+  position: relative;
+  flex: 0 0 6px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e3ebef;
+}
+.climate-rain-meter > span {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  background: #3277a8;
+}
+.climate-grid tr[data-travel-month] { background: #e5f8ef; }

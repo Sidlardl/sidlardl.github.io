@@ -1,0 +1,19 @@
+.account-shell{max-width:620px;padding-top:26px;min-height:65vh}.account-shell .destination{padding:28px 0 22px}.account-shell form{display:grid;gap:20px}.account-shell form h2,.account-shell form p{margin:0}.account-shell form .primary{justify-content:center;justify-self:start;min-width:150px}.account-shell .text-button{color:var(--accent);min-height:44px;padding:10px 0;text-align:left}.account-shell #code{max-width:260px;letter-spacing:.12em;font-variant-numeric:tabular-nums}.account-shell #notice:empty{display:none}.account-shell #notice{margin:0 0 24px;line-height:1.5;overflow-wrap:anywhere}.account-shell .account-links{display:grid;border-top:1px solid var(--line)}.account-links a{display:grid;gap:6px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}.account-links strong{font-size:17px}.account-links span{color:var(--muted);font-size:14px;line-height:1.5}.account-section{padding-top:28px;margin-top:18px}.account-section h2{margin-bottom:12px}.account-section summary{font-size:19px;font-weight:650;min-height:44px}.account-section summary:after{content:' +';color:var(--accent)}.account-section[open] summary:after{content:' −'}.account-shell #identity{overflow-wrap:anywhere}.account-shell #provider-status{color:var(--green)}.account-shell #sent-to{overflow-wrap:anywhere}.account-section form{margin-top:24px}.account-nav{display:flex;align-items:center;gap:10px}.account-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);border-radius:8px}.account-link:hover{background:var(--soft)}.account-nav select{max-width:130px}@media(max-width:420px){.account-shell .section-heading{align-items:flex-start}.account-shell h1{font-size:30px}.account-nav{gap:4px}.account-nav select{max-width:118px}}
+
+.account-community{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.account-community>button{min-height:44px}.account-community:not(:has(> button:not([hidden]))){display:none}
+
+.account-links :is(#community-link, #notes-link) {
+ min-height: 56px;
+ margin-block: 10px;
+ padding: 10px 16px;
+ border: 1px solid var(--line);
+ border-radius: 14px;
+ background: var(--soft);
+ color: var(--accent);
+}
+
+body[data-ui-page="konto"] .account-links #community-link {
+ background: var(--lw-mint);
+ border-color: var(--lw-border);
+ color: var(--lw-accent);
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>LocalWink · Klima &amp; Reisezeit</title>
+  <link rel="stylesheet" href="leicht.css">
+  <link rel="stylesheet" href="site-nav.css">
+  <link rel="stylesheet" href="klima.css">
+<link rel="stylesheet" href="localwink-ui.css">
+</head>
+<body data-ui-page="klima">
+  <a class="skip" href="#climate" data-copy="skip">Zum Inhalt</a>
+  <header class="shell site-header climate-shell">
+    <a class="brand" href="leicht.html" aria-label="LocalWink" data-local-link>
+      <img class="brand-image" src="assets/brand/localwink-w.webp" width="420" height="59" alt="">
+    </a>
+    <nav class="site-nav" data-site-nav aria-label="Hauptnavigation"></nav>
+  </header>
+  <main class="shell climate-shell" id="climate">
+    <h1 data-copy="title">Klima &amp; Reisezeit</h1>
+    <p id="climate-status" role="status" data-copy="loading">Klimadaten werden geladen …</p>
+    <noscript>Bitte JavaScript aktivieren. Please enable JavaScript.</noscript>
+    <div id="climate-content" hidden>
+      <div class="climate-picker">
+        <label id="climate-destination-label" for="climate-destination" data-copy="destination">Reiseziel</label>
+        <div class="climate-picker-control">
+          <input id="climate-destination" type="text" role="combobox" aria-controls="climate-options"
+            aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" inputmode="search">
+        </div>
+        <div id="climate-popup" hidden>
+          <ul id="climate-options" role="listbox" aria-labelledby="climate-destination-label"></ul>
+          <p id="climate-empty" role="status" hidden data-copy="noDestinations">Kein passendes Reiseziel</p>
+        </div>
+      </div>
+      <div class="climate-grid">
+        <figure class="climate-photo" id="climate-photo">
+          <picture>
+            <source id="climate-photo-avif" type="image/avif" sizes="(min-width: 760px) 370px, calc(100vw - 36px)">
+            <img id="climate-photo-img" width="480" height="320" alt="">
+          </picture>
+          <figcaption><span data-copy="photo">Foto</span> <a id="climate-photo-author"></a> · <a id="climate-photo-license"></a><span id="climate-photo-modified"></span></figcaption>
+        </figure>
+        <section class="climate-months" aria-labelledby="climate-table-title">
+          <h2 id="climate-table-title" data-copy="tableTitle">Klima nach Monat</h2>
+          <p class="climate-description" id="climate-description">Langjährige Mittelwerte zur Reiseplanung.</p>
+          <table aria-labelledby="climate-table-title" aria-describedby="climate-description">
+            <thead>
+              <tr>
+                <th scope="col" data-copy="month">Monat</th>
+                <th scope="col"><span data-copy="air">Luft</span><small data-copy="high">Tageshöchstwert</small></th>
+                <th scope="col" id="climate-water-heading" hidden><span data-copy="water">Meer</span><small>°C</small></th>
+                <th scope="col"><span data-copy="rain">Regentage</span><small id="climate-threshold"></small></th>
+              </tr>
+            </thead>
+            <tbody id="climate-months"></tbody>
+          </table>
+          <details class="climate-sources">
+            <summary data-copy="sources">Quellen und Messzeiträume</summary>
+            <ul id="climate-source-list"></ul>
+          </details>
+        </section>
+        <aside class="climate-advice" aria-labelledby="climate-season-title">
+          <section>
+            <h2 id="climate-season-title" data-copy="season">Beste Reisezeit</h2>
+            <p id="climate-season"></p>
+          </section>
+          <section id="climate-warning-section">
+            <h2 data-copy="warning">Saisonhinweis</h2>
+            <p id="climate-warning"></p>
+            <a id="climate-guide-source">Quelle</a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="shell climate-shell">
+    <span>LocalWink</span>
+    <label class="language-picker">
+      <span class="sr-only" data-copy="language">Sprache</span>
+      <select id="language"><option value="de">Deutsch</option><option value="en">English</option></select>
+    </label>
+  </footer>
+  <script type="module" src="site-nav.mjs"></script>
+  <script type="module" src="klima.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+.transport-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 0 0 20px;
+}
+.transport-toolbar > a { display:inline-flex; align-items:center; min-height:44px; }
+.transport-filters label { margin-top:8px; }
+.transport-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: .81rem;
+  color: var(--muted);
+}
+.transport-toolbar select {
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.transport-group + .transport-group { margin-top: 26px; }
+.transport-group h2 { margin: 0 0 7px; font-size: 1.15rem; }
+.transport-fare { border-bottom: 1px solid var(--line); }
+.transport-fare summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(72px,auto);
+  align-items: start;
+  gap: 12px;
+  padding: 11px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.transport-fare summary::-webkit-details-marker { display: none; }
+.transport-label strong { text-decoration: underline; text-underline-offset: 3px; }
+.transport-label small,.transport-values small,.transport-detail small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.transport-values { text-align: right; font-variant-numeric: tabular-nums; }
+.transport-values strong { white-space: nowrap; }
+.transport-detail { padding: 2px 0 14px; font-size: .88rem; }
+.transport-detail p { margin: 0 0 6px; }

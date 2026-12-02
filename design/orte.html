@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f7f4"><title>LocalWink · Ortskarte</title><link rel="stylesheet" href="reise.css"><link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css"><link rel="stylesheet" href="orte.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="offline.css"><link rel="stylesheet" href="site-nav.css"><link rel="stylesheet" href="localwink-ui.css">
+<link rel="stylesheet" href="map-experience.css">
+</head>
+<body data-ui-page="orte" data-app-module="orte.mjs">
+<svg xmlns="http://www.w3.org/2000/svg" class="map-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+<defs><linearGradient id="lw-logo-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8f8dc"/><stop offset="1" stop-color="#2fd39c"/></linearGradient></defs>
+<symbol id="lw-logo" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="15" fill="url(#lw-logo-gradient)"/>
+    <path d="M8.6 13.2c1.1-1.3 2.9-1.3 4 0" fill="none" stroke="#06261C" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="21" cy="12.6" r="2.1" fill="#06261C"/>
+    <path d="M9.6 19.2c2.9 3.4 9.9 3.4 12.8-.3" fill="none" stroke="#06261C" stroke-width="2.3" stroke-linecap="round"/>
+  </symbol>
+<symbol id="lw-i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+<symbol id="lw-i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.4"/></symbol>
+<symbol id="lw-i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="lw-i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+<symbol id="lw-i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="lw-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="lw-i-locate" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></symbol>
+<symbol id="lw-i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="lw-i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="lw-i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="lw-i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="lw-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="lw-i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/></symbol>
+<symbol id="lw-i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+<symbol id="lw-i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="lw-i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8.5 20.5h7M9.5 17.5h5v3h-5z"/></symbol>
+<symbol id="lw-i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5C10.5 4.5 6.5 4.5 7 7c.3 1.5 5 1.5 5 1.5zM12 8.5c1.5-4 5.5-4 5-1.5-.3 1.5-5 1.5-5 1.5z"/></symbol>
+<symbol id="lw-i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="lw-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol>
+<symbol id="lw-c-essen" viewBox="0 0 24 24"><path d="M6 3v6a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17.5 21V3c-2.3 1.2-3.5 3.6-3.5 7.5 0 2 1.3 3 3.5 3"/></symbol>
+<symbol id="lw-c-kaffee" viewBox="0 0 24 24"><path d="M4 9h12.5v4.5A5.5 5.5 0 0 1 11 19h-1.5A5.5 5.5 0 0 1 4 13.5V9zM16.5 10.5h1.3a2.6 2.6 0 0 1 0 5.2h-1.6M8 3.5v2.5M12 3.5v2.5"/></symbol>
+<symbol id="lw-c-lebensmittel" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11a1.3 1.3 0 0 0 1.3 1h8.6a1.3 1.3 0 0 0 1.3-1L20.5 8H6.3"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
+<symbol id="lw-c-bars" viewBox="0 0 24 24"><path d="M6 3h12l-6 8.5L6 3zM12 11.5V20M8 21h8M8.3 6.3h7.4"/></symbol>
+<symbol id="lw-c-erleben" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="lw-c-unterwegs" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13.5" rx="3"/><path d="M5 10h14M8.5 19.5 7 21.5M15.5 19.5l1.5 2M8.6 13.4h.01M15.4 13.4h.01"/></symbol>
+</svg>
+<a class="skip" href="#content">Zum Inhalt</a>
+<header class="site-header"><a class="brand" href="leicht.html" aria-label="LocalWink Startseite"><img class="brand-image" src="assets/brand/localwink-w.webp" width="420" height="59" alt=""></a><nav class="site-nav" data-site-nav aria-label="Hauptnavigation"></nav></header>
+<div id="app-start" role="status">LocalWink wird geladen …</div><main id="content" class="places-main">
+<a id="prices-link" class="context-back" href="leicht.html">Zu den Preisen</a>
+<div class="places-intro"><div><h1 id="places-heading">Orte in der Umgebung</h1></div><button id="add-place" class="primary" type="button">Etwas entdeckt?</button></div>
+<div class="place-controls">
+<div><label for="places-city">Ausgangspunkt</label><select id="places-city"><option value="belle-mare">Belle Mare</option></select></div>
+<div><label for="places-query">Ort oder Gericht</label><input id="places-query" type="search" placeholder="Zum Beispiel Museum" autocomplete="off"></div>
+<div><label for="places-radius">Umkreis</label><select id="places-radius"><option value="3">3 km</option><option value="8">8 km</option><option value="10" selected>10 km</option><option value="25">25 km</option><option value="all">Alle erfassten Orte</option></select></div>
+<div><label for="places-kind">Ortsart</label><select id="places-kind"><option value="all">Alle</option><option value="food-and-drink">Restaurants & Cafés</option><option value="cafe">Café</option><option value="grocery">Supermärkte & Lebensmittel</option><option value="activity">Aktivitäten & Spots</option><option value="stay">Unterkünfte</option><option value="essentials">Apotheken & Alltag</option></select></div>
+</div>
+<div class="view-toolbar"><label class="price-only"><input id="only-priced" type="checkbox"> Mit Speisekartenpreisen</label><div class="view-switch" role="group" aria-label="Ansicht"><button type="button" id="view-list" aria-pressed="true">Liste</button><button type="button" id="view-map" aria-pressed="false">Karte</button></div></div>
+<p id="places-result" class="results-line" role="status">Orte werden geladen …</p>
+<section id="nearby-place-search" class="nearby-place-search" aria-label="Orte in der Nähe" hidden>
+ <p id="nearby-place-status" role="status"></p><ul id="nearby-place-results" hidden></ul>
+</section>
+<a id="activities-suggestion" class="text-button" href="reise.html?ort=belle-mare&kategorie=activities" hidden>Aktivitäten und belegte Angebote ansehen</a><p id="places-error" role="alert" hidden></p>
+<div id="places-map-feedback" class="places-map-feedback" hidden><p id="places-tile-status" role="status"></p><button id="places-retry-map" type="button" class="text-button" hidden>Karte erneut laden</button></div>
+<div id="map-anchor"></div><section id="map-section" aria-label="Orte auf der Karte" hidden><div class="full-map-controls"><label id="full-map-filter" for="full-map-kind" hidden>Ortsart <select id="full-map-kind"></select></label><button id="full-map" type="button" class="map-expand">Vollbild</button></div><div id="places-map" tabindex="0" aria-label="Karte der Orte in der Umgebung"></div><p class="map-help">Entfernung ab Ortsmitte. Flächen-Pins sind ungefähre Standorte.</p><p class="map-legend"><span class="legend-dot priced"></span> Mit Speisekartenpreisen <span class="legend-dot"></span> Orientierungspunkte <span class="legend-dot private"></span> Eigener Entwurf</p><div id="map-selected"></div></section><dialog id="full-map-dialog" aria-label="Ortskarte im Vollbild"></dialog>
+
+<section id="list-section" aria-label="Gefundene Orte"><div id="places-list" class="place-cards"></div><button id="show-more" type="button" class="text-button" hidden>Weitere Orte anzeigen</button></section>
+<section class="private-places" aria-labelledby="private-title"><div class="private-heading"><h2 id="private-title">Meine vorgemerkten Orte</h2><div class="backup-actions"><button id="export-drafts" class="text-button" type="button" hidden>Entwürfe sichern</button><button id="import-drafts" class="text-button" type="button">Sicherung einlesen</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div></div><div id="place-backup-downloads" class="backup-downloads" aria-live="polite" hidden></div><p id="backup-status" role="status" hidden></p><p id="private-note" class="subtle">Deine lokalen Entwürfe erscheinen hier. Sie werden nicht an LocalWink übertragen.</p><div id="private-list" class="place-cards"></div><label class="archive-toggle"><input id="show-archived" type="checkbox"> Archivierte Entwürfe anzeigen</label></section>
+<details class="source-info"><summary>Woher kommen Orte und Preise?</summary><p>Karteneinträge stammen aus Overture Maps und den gekennzeichneten OpenStreetMap-Auszügen. Öffnungszeiten und Geschäftsbetrieb bitte beim Anbieter prüfen.</p><p>Speisekartenpreise stammen aus separat geprüften Betreiber-Websites. Ein Karteneintrag allein belegt weder einen Preis noch eine Empfehlung. Die Kursanzeige übernimmt deine Einstellung aus der Preisübersicht.</p><p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Ortsdaten unter ODbL</a> · <a id="local-map-download" href="places-mauritius.json" download>OpenStreetMap-Auszug für dieses Ziel</a> · <a id="city-map-download" hidden download>Ortsdaten für dieses Ziel</a> · <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">Overture Maps · Quellen und Lizenzen</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Kartenfehler melden</a></p><p id="map-source-date"></p></details>
+<footer><p>LocalWink · Keine Preisgarantie.</p><details class="offline-settings"><summary>Unterwegs ohne Internet</summary><p>Die Offlinefunktion konnte noch nicht geladen werden. Mit Verbindung: <a href="offline-recovery.html">Offlinekopie reparieren</a>.</p></details></footer>
+</main><p id="places-status" role="status" aria-live="polite"></p><noscript>Bitte JavaScript aktivieren, um die Ortsliste und Karte zu nutzen.</noscript><script type="module" src="bootstrap.mjs"></script>
+<script type="module" src="offline.mjs"></script><script type="module" src="site-nav.mjs"></script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>LocalWink · Mein Konto</title><link rel="stylesheet" href="leicht.css"><link rel="stylesheet" href="konto.css"><link rel="stylesheet" href="site-nav.css"><link rel="stylesheet" href="localwink-ui.css">
+</head>
+<body data-ui-page="konto"><a class="skip" href="#content" data-copy="skip">Zum Inhalt</a>
+<header class="shell site-header"><a class="brand" href="leicht.html" aria-label="LocalWink"><img class="brand-image" src="assets/brand/localwink-w.webp" width="420" height="59" alt=""></a><nav class="site-nav" data-site-nav aria-label="Hauptnavigation"></nav></header>
+<main id="content" class="shell account-shell">
+ <section class="destination"><h1 data-copy="yourArea">Mein Bereich</h1></section>
+ <nav class="account-links" aria-label="Mein Bereich">
+ <a id="community-link" href="community.html"><strong data-copy="communityLink">Community</strong><span data-copy="communityHelp">Fragen stellen und Tipps entdecken</span></a>
+ <a id="contributions" hidden href="meine-beitraege.html"><strong data-copy="contributions">Meine Beiträge</strong><span data-copy="contributionsHelp">Preise und Orte, die du geteilt hast.</span></a><a id="notes-link" href="notizen.html"><strong data-copy="notes">Notizen auf diesem Gerät</strong><span data-copy="notesHelp">Deine privaten Beobachtungen bleiben hier gespeichert.</span></a></nav>
+ <div class="account-community"><button type="button" class="text-button" id="profile-revoke-presence" data-copy="presenceStop" hidden>Freigabe beenden</button></div>
+ <p id="notice" role="status" aria-live="polite"></p>
+ <button id="retry" class="primary" type="button" hidden data-copy="retry">Erneut versuchen</button>
+ <section id="signin" hidden>
+  <form id="email-form"><h2 data-copy="signin">Anmelden oder Konto erstellen</h2><p class="muted" data-copy="codeHelp">Wir schicken dir einen Code per E-Mail. Du brauchst kein Passwort.</p><label><span data-copy="email">E-Mail-Adresse</span><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></label><button class="primary" type="submit" data-copy="send">Code anfordern</button></form>
+  <form id="code-form" hidden><h2 data-copy="enterCode">Schau in dein Postfach</h2><p id="sent-to" class="muted"></p><label><span data-copy="code">8-stelliger Code</span><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" minlength="8" maxlength="8" required></label><button class="primary" type="submit" data-copy="continue">Anmelden</button><button class="text-button" type="button" id="change-email" data-copy="changeEmail">Andere E-Mail verwenden</button></form>
+  <p class="muted" data-copy="readingFree">Preise ansehen geht auch ohne Konto.</p>
+ </section>
+ <section id="member" hidden>
+  <div class="section-heading"><div><h2 data-copy="yourArea">Mein Bereich</h2><p id="identity" class="muted"></p></div><button id="logout" class="text-button" type="button" data-copy="logout">Abmelden</button></div>
+  
+  <section id="adoption" class="account-section" hidden><h2 data-copy="adoptTitle">Bisherige Beiträge übernehmen?</h2><p class="muted" data-copy="adoptHelp">Nur wenn die Beiträge auf diesem Gerät von dir sind. Danach sind sie über dein Konto erreichbar. Private Browsernotizen und Fotos werden nicht hochgeladen.</p><button id="adopt" class="primary" type="button" data-copy="adopt">Ja, meine Beiträge übernehmen</button></section>
+  <details id="business" class="account-section"><summary data-copy="business">Als Anbieter mitmachen</summary><p id="provider-status" role="status"></p><p class="muted" data-copy="providerHelp">Hinterlege dein Unternehmen. Wir prüfen die Zuordnung, bevor du Anbieterrechte erhältst.</p><form id="provider-form"><label><span data-copy="businessName">Name des Unternehmens</span><input id="business-name" autocomplete="organization" minlength="2" maxlength="120" required></label><label><span data-copy="city">Ort</span><select id="business-city" required></select></label><label><span data-copy="website">Website · optional</span><input id="business-website" type="url" placeholder="https://" autocomplete="url" maxlength="500"></label><button class="primary" type="submit" data-copy="saveBusiness">Unternehmensdaten einreichen</button></form><p class="muted" data-copy="bookingLater">Buchungen und Zahlungen sind noch nicht freigeschaltet.</p></details>
+ </section>
+ <noscript>Bitte JavaScript aktivieren, um dich anzumelden.</noscript>
+</main><footer class="shell"><span>LocalWink · <span data-copy="footer">Preise vor Ort</span></span><a href="leicht.html" id="footer-home" data-copy="explore">Reiseziele entdecken</a><a id="profile-legal" href="datenschutz.html" data-copy="legal">Impressum &amp; Datenschutz</a><label class="language-picker"><span class="sr-only" data-copy="language">Sprache</span><select id="language"><option value="de">Deutsch</option><option value="en">English</option></select></label></footer>
+<script type="module" src="konto.mjs"></script><script type="module" src="site-nav.mjs"></script></body></html>

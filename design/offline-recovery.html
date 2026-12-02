@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocalWink · Offlinekopie reparieren</title>
+<style>body{margin:0;background:#fbf7ef;color:#172d37;font:17px/1.6 system-ui,sans-serif}main{max-width:40rem;margin:8vh auto;padding:24px}h1{line-height:1.15}button,a{font:inherit}button{padding:12px 18px;border:0;border-radius:10px;background:#17695b;color:white;cursor:pointer}button:disabled{opacity:.6}a{color:#17695b}#result{font-weight:600}</style></head>
+<body><main><p data-en="LOCALWINK · HELP">LOCALWINK · HILFE</p><h1 data-en="Prepare a fresh offline copy.">Die Offlinekopie neu vorbereiten.</h1><p data-en="This help page loads directly with an internet connection. It only removes the downloaded public app copy. Your private price notes, places, photos and currency settings stay on this device.">Diese Hilfeseite lädt direkt mit Internetverbindung. Sie entfernt ausschließlich die heruntergeladene öffentliche App-Kopie. Deine privaten Preisnotizen, Orte, Fotos und Währungseinstellungen bleiben auf diesem Gerät.</p><p data-en="First save unfinished entries in other LocalWink tabs. After repair, close all LocalWink tabs and the Home Screen app. Then open the price overview while connected and save a fresh offline copy.">Speichere zuerst offene Eingaben in anderen LocalWink-Tabs. Nach der Reparatur alle LocalWink-Tabs und die Home-Screen-App schließen. Öffne anschließend die Preisübersicht mit Verbindung und speichere eine neue Offlinekopie.</p><button id="repair" type="button" data-en="Remove damaged offline copy">Beschädigte Offlinekopie entfernen</button><p id="result" role="status"></p><p><a id="recovery-back" href="leicht.html" data-en="Back to prices">Zur Preisübersicht</a></p><noscript data-en="JavaScript must be enabled for repair.">Für die Reparatur muss JavaScript aktiviert sein.</noscript></main>
+<script>
+const currentUrl=new URL(location.href);let savedLanguage=null,returnLanguage=null;
+try{savedLanguage=localStorage.getItem('localwink-language-v1');}catch{}
+try{returnLanguage=new URL(currentUrl.searchParams.get('return'),location.href).searchParams.get('lang');}catch{}
+const explicitLanguage=currentUrl.searchParams.get('lang');
+const pageLanguage=[explicitLanguage,returnLanguage,savedLanguage].find(value=>['de','en'].includes(value))||'de';
+const english={"Zur Preisübersicht":"Back to prices","Zurück zur Preisübersicht":"Back to prices","Erneut versuchen":"Try again","LocalWink · Offlinekopie reparieren":"LocalWink · Repair offline copy","LOCALWINK · HILFE":"LOCALWINK · HELP","Die Offlinekopie neu vorbereiten.":"Prepare a fresh offline copy.","Diese Hilfeseite lädt direkt mit Internetverbindung. Sie entfernt ausschließlich die heruntergeladene öffentliche App-Kopie. Deine privaten Preisnotizen, Orte, Fotos und Währungseinstellungen bleiben auf diesem Gerät.":"This help page loads directly with an internet connection. It only removes the downloaded public app copy. Your private price notes, places, photos and currency settings stay on this device.","Speichere zuerst offene Eingaben in anderen LocalWink-Tabs. Nach der Reparatur alle LocalWink-Tabs und die Home-Screen-App schließen. Öffne anschließend die Preisübersicht mit Verbindung und speichere eine neue Offlinekopie.":"First save unfinished entries in other LocalWink tabs. After repair, close all LocalWink tabs and the Home Screen app. Then open the price overview while connected and save a fresh offline copy.","Beschädigte Offlinekopie entfernen":"Remove damaged offline copy","Für die Reparatur muss JavaScript aktiviert sein.":"JavaScript must be enabled for repair.","Offlinekopie entfernt. Schließe jetzt alle LocalWink-Tabs und die Home-Screen-App. Danach mit Verbindung neu öffnen. Deine privaten Notizen, Orte und Fotos wurden nicht verändert.":"Offline copy removed. Now close all LocalWink tabs and the Home Screen app, then reopen while connected. Your private notes, places and photos have not been changed.","Die Reparatur konnte nicht abgeschlossen werden. Bitte erneut versuchen. Deine privaten Notizen wurden nicht verändert.":"Repair could not be completed. Please try again. Your private notes have not been changed."};
+const text=value=>pageLanguage==='en'?(english[value]||value):value;
+document.documentElement.lang=pageLanguage;document.title=text(document.title);
+if(pageLanguage==='en')for(const element of document.querySelectorAll('[data-en]'))element.textContent=element.getAttribute('data-en');
+document.getElementById('recovery-back').href='leicht.html?lang='+pageLanguage;
+
+function workerMessage(worker,type){return new Promise(resolve=>{
+ const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(null);},8000);
+ channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();resolve(event.data);};
+ worker.postMessage({type},[channel.port2]);
+});}
+document.getElementById('repair').addEventListener('click',async()=>{
+ const button=document.getElementById('repair'),result=document.getElementById('result');button.disabled=true;
+ try{
+  const scope=new URL('./',location.href).href,script=new URL('offline-sw.js',scope).href;
+  const reg='serviceWorker' in navigator?await navigator.serviceWorker.getRegistration(scope):null;
+  if(reg&&reg.scope===scope&&[reg.active,reg.waiting,reg.installing].some(worker=>worker?.scriptURL===script)){
+   for(const worker of [reg.active,reg.waiting,reg.installing].filter(Boolean)){
+    const info=await workerMessage(worker,'LOCALWINK_OFFLINE_STATUS');if(!info)throw new Error('Worker antwortet nicht.');
+    if(info.supportsMediaStop&&!(await workerMessage(worker,'LOCALWINK_STOP_MEDIA'))?.mediaStopped)throw new Error('Bildspeicher noch beschäftigt.');
+   }
+   await reg.unregister();
+  }
+  if('caches' in window)for(const key of await caches.keys())if(key.startsWith('localwink-offline-v1-'))await caches.delete(key);
+  result.textContent=text('Offlinekopie entfernt. Schließe jetzt alle LocalWink-Tabs und die Home-Screen-App. Danach mit Verbindung neu öffnen. Deine privaten Notizen, Orte und Fotos wurden nicht verändert.');
+ }catch{button.disabled=false;result.textContent=text('Die Reparatur konnte nicht abgeschlossen werden. Bitte erneut versuchen. Deine privaten Notizen wurden nicht verändert.');}
+});
+</script></body></html>

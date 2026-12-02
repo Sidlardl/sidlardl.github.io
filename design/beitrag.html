@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f7f4"><title>LocalWink · Etwas entdeckt</title><link rel="stylesheet" href="reise.css"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="community.css"><link rel="stylesheet" href="offline.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="site-nav.css"><link rel="stylesheet" href="localwink-ui.css"><link rel="stylesheet" href="beitrag.css">
+</head>
+<body data-ui-page="beitrag" data-app-module="beitrag.mjs"><a class="skip" href="#content">Zum Inhalt</a><header class="site-header"><a class="brand" href="leicht.html" aria-label="LocalWink"><img class="brand-image" src="assets/brand/localwink-w.webp" width="420" height="59" alt=""></a><a id="back-link" class="text-button" href="reise.html?ort=belle-mare">Zurück</a><nav class="site-nav" data-site-nav aria-label="Hauptnavigation"></nav></header>
+<div id="app-start" role="status">LocalWink wird geladen …</div><main id="content" class="contribution-main">
+<h1>Etwas entdeckt?</h1>
+<form id="discovery-form">
+ <fieldset id="contribution-mode" class="mode-options">
+  <legend class="sr-only">Art des Beitrags</legend>
+  <label><input type="radio" name="mode" value="price" checked> Preis festhalten</label>
+  <label><input type="radio" name="mode" value="place"> Ort merken</label>
+ </fieldset>
+ <section class="discovery-card entry-card" aria-labelledby="entry-title">
+  <h2 id="entry-title">Was hast du bezahlt?</h2>
+  <fieldset class="kind-options"><legend>Kategorie</legend><div id="category-options"></div></fieldset>
+  <label id="name-label">Artikel oder Aktivität<input name="name" id="discovery-name" required maxlength="120" placeholder="Zum Beispiel große Pizza" autocomplete="off" list="article-suggestions"></label>
+  <datalist id="article-suggestions"></datalist>
+  <p id="catalog-suggestion-status" class="private-hint" role="status" hidden></p>
+  <div id="price-fields" class="two-fields">
+   <label><span id="amount-label">Bezahlt in MUR</span><input name="amount" id="paid-amount" required type="text" inputmode="decimal" maxlength="20" placeholder="Betrag"></label>
+   <label>Für welche Menge?<input name="unit" id="paid-unit" required maxlength="200" placeholder="z. B. 1 Stück"></label>
+   <div id="currency-change-notice" class="currency-change-notice" hidden aria-live="polite"><p id="currency-change-text"></p><button type="button" class="text-button" id="confirm-paid-currency"></button></div>
+  </div>
+  <div id="date-field"><label>Kaufdatum<input id="discovery-date" name="date" type="date" required></label></div>
+ </section>
+ <section class="discovery-card location-section" aria-labelledby="location-title">
+  <div class="location-heading"><h2 id="location-title">Wo war das?</h2><button type="button" id="change-city" class="text-button">Reiseort ändern</button></div>
+  <p id="city-summary"></p>
+  <label id="city-select-wrap" for="discovery-city" hidden>Reiseort<select id="discovery-city" name="cityId"></select></label>
+  <label id="shop-label">Geschäft oder Anbieter<input name="shop" id="discovery-shop" maxlength="120" placeholder="Name – optional, wenn ein Pin gesetzt ist"></label>
+  <details id="pin-details" class="extra-details">
+   <summary><span>Standort auf der Karte</span><span id="pin-summary-state">Auf Karte wählen</span></summary>
+   <div class="location-actions"><button type="button" id="manual-location" class="secondary">Pin setzen</button><button type="button" id="use-location" class="text-button">Meinen Standort verwenden</button></div>
+   <p id="location-status" class="subtle" role="status">Standort optional, wenn du das Geschäft angibst.</p>
+   <div id="location-map-section" hidden>
+    <div id="discovery-map" aria-label="Standort auf der Karte wählen" tabindex="0"></div>
+    <p id="tile-status" class="subtle" role="status" hidden></p>
+    <button type="button" id="retry-map" class="text-button" hidden>Karte erneut laden</button>
+    <div class="location-actions">
+     <button type="button" id="use-map-center" class="secondary">Kartenmitte übernehmen</button>
+     <button type="button" id="unlock-location" class="text-button" hidden>Standort frei setzen</button>
+     <button type="button" id="remove-location" class="text-button" hidden>Pin entfernen</button>
+    </div>
+   </div>
+  </details>
+ </section>
+ <section class="discovery-card photo-section" aria-labelledby="photo-title">
+  <div class="photo-heading"><h2 id="photo-title">Foto hinzufügen</h2><span class="subtle">Optional</span></div>
+  <div class="photo-actions">
+   <label class="photo-action" for="discovery-camera">Foto aufnehmen<input class="sr-only" id="discovery-camera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label>
+   <label class="photo-action" for="discovery-photo">Foto auswählen<input class="sr-only" id="discovery-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  </div>
+  <div id="photo-result" hidden><img id="discovery-preview" alt="Dein ausgewähltes Foto"><button id="remove-photo" type="button" class="text-button">Foto entfernen</button></div>
+  <p id="photo-status" class="subtle" role="status">Dein Foto bleibt hier privat.</p>
+  <details class="extra-details">
+   <summary>Hinweis hinzufügen</summary>
+   <label>Was sollte man wissen?<textarea name="note" maxlength="300" rows="3" placeholder="Zum Beispiel Portionsgröße oder enthaltene Leistungen"></textarea></label>
+  </details>
+ </section>
+ <p id="discovery-error" role="alert" hidden></p>
+ <div class="discovery-submit">
+  <button id="save-discovery" class="primary" type="submit">Privat speichern</button>
+  <p class="subtle private-save-hint">Nur auf diesem Gerät.</p>
+ </div>
+</form><section id="discovery-success" hidden tabindex="-1"><h2>Gespeichert.</h2><p>Eine private Kopie liegt auf diesem Gerät.</p><a id="view-saved" class="primary" href="notizen.html">Meine Notizen ansehen</a><a id="add-another" class="text-button" href="beitrag.html">Weiteren Fund eintragen</a><section id="share-panel" class="share-panel" hidden><h3>Anderen Reisenden helfen</h3><p>Teile diesen Fund mit der Community. Dein Foto wird erst nach erfolgreicher KI-Prüfung und Freigabe sichtbar.</p><label id="share-consent-label"><input id="share-consent" type="checkbox">Ich möchte diesen Beitrag teilen und stimme zu, dass Text und Foto zur Inhaltsprüfung an OpenAI übermittelt werden. Ich darf das Foto verwenden; es enthält keine fremden privaten Daten.</label><button id="share-submit" class="primary" type="button" disabled>Zur Prüfung einreichen</button><p id="share-status" role="status"></p><a id="shared-contributions-link" href="meine-beitraege.html" hidden>Meine eingereichten Beiträge</a></section></section><footer><details class="offline-settings"><summary>Unterwegs ohne Internet</summary><p>Karte und neue Wechselkurse benötigen eine Verbindung.</p></details></footer></main>
+<script src="vendor/leaflet/leaflet.js"></script><script type="module" src="bootstrap.mjs"></script><script type="module" src="offline.mjs"></script><script type="module" src="site-nav.mjs"></script></body></html>

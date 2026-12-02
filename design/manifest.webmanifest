@@ -1,0 +1,26 @@
+{
+  "id": "./reise.html",
+  "name": "LocalWink · Reiseziele und Preise",
+  "short_name": "LocalWink",
+  "description": "Belegte Reiseangebote mit Quelle, Landeswährung und Preisstand.",
+  "lang": "de",
+  "start_url": "./leicht.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f7f4"><title>LocalWink · Einfach unterwegs</title><link rel="stylesheet" href="leicht.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="offline.css"><link rel="stylesheet" href="site-nav.css"><script>
+document.documentElement.classList.add('localwink-js');
+if (new URLSearchParams(location.search).get('design') === 'entdecken') {
+  document.documentElement.classList.add('design-entdecken');
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = 'entdecken.css';
+  stylesheet.id = 'entdecken-style';
+  document.head.append(stylesheet);
+}
+</script><link rel="stylesheet" href="localwink-ui.css">
+</head>
+<body data-ui-page="leicht">
+<a class="skip" href="#content" data-i18n="skip">Zum Inhalt</a>
+<header class="shell site-header"><a class="brand" href="leicht.html" data-i18n-label="home" aria-label="LocalWink Start"><img class="brand-image" src="assets/brand/localwink-w.webp" width="420" height="59" alt=""></a><nav class="site-nav" data-site-nav aria-label="Hauptnavigation">
+ <a href="reiseradar.html">Reise planen</a><a href="leicht.html?bereich=activities">Aktivitäten</a><a href="leicht.html" aria-current="page">Preise vor Ort</a><a href="klima.html">Klima</a>
+ </nav></header>
+<main id="content" class="shell">
+ <section class="destination" aria-label="Reiseziel">
+  <a id="destination-back" class="back-link" href="leicht.html" hidden><span aria-hidden="true">‹</span><span id="back-label">Zurück</span></a>
+  <h1 id="title" tabindex="-1">Preise vor Ort</h1><div id="city-quality" hidden></div>
+  <p id="subtitle" hidden></p>
+  <div id="home-tools" class="home-tools" role="search" hidden>
+   <label class="destination-search"><span class="sr-only" data-i18n="homePriceSearchLabel">Ort oder Preis suchen</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="destination-query" type="search" enterkeyhint="search" data-i18n-placeholder="homePricePlaceholder" placeholder="Ort oder Preis" autocomplete="off"></label>
+   <button id="nearby" type="button" class="nearby-button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 3 3 11l7 3 3 7 8-18Z"/></svg><span data-i18n="nearbyHome">In meiner Nähe</span></button>
+  </div>
+  <a id="open-place-map" class="home-open-map" href="orte.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14"/></svg><span data-i18n="openPlaceMap">Karte öffnen</span></a>
+  <p id="nearby-status" class="nearby-status" role="status" hidden></p>
+  <div id="destination-results" class="destination-rows" hidden></div>
+  <section id="external-place-search" class="external-places" aria-label="Kartensuche" hidden>
+   <button id="external-place-button" type="button" data-i18n="externalPlaceButton">Auf der Karte suchen</button>
+   <p id="external-place-status" role="status" hidden></p>
+   <div id="external-place-results"></div>
+  </section>
+  <div id="priority-feedback" hidden>
+   <button id="report-search-gap" type="button" data-i18n="prioritizePlace">Fehlende Preise für diesen Ort melden</button>
+   <p id="priority-place-note" class="muted" data-i18n="priorityPlaceNote" hidden>Beim Melden wird der eingegebene Ortsname geteilt.</p>
+   <p id="search-feedback-status" role="status" hidden></p>
+  </div>
+  <details id="search-feedback" class="search-feedback" hidden>
+   <summary id="search-feedback-toggle" data-i18n="searchFeedbackToggle">Suchfeedback</summary>
+   <div class="search-feedback-options">
+    <label><input id="share-searches" type="checkbox" autocomplete="off" aria-describedby="search-feedback-note"> <span data-i18n="searchShare">Suchen zur Verbesserung teilen</span></label>
+    <p id="search-feedback-note" data-i18n="searchShareNote">Freiwillig. LocalWink speichert Suchbegriff und Treffer bis zu 30 Tage. Bitte nur Ortsnamen eingeben.</p>
+   </div>
+  </details>
+ </section>
+ 
+ <section id="initial-destinations" class="initial-destinations" aria-labelledby="initial-heading">
+  <h2 id="initial-heading">Alle Reiseziele</h2>
+  <p><a id="static-destinations-link" href="ziele-ohne-js.html">Reiseziele und Preisbeispiele</a> · <a href="ziele-ohne-js-en.html" lang="en">English</a></p>
+ </section>
+ <section id="home" aria-label="Reiseziele" data-i18n-label="destinationsSection" hidden>
+  <section id="featured-reviewed" aria-labelledby="reviewed-heading" hidden>
+   <h2 id="reviewed-heading" data-i18n="reviewedDestinations">Geprüfte Reiseziele</h2>
+   <div id="reviewed-destinations" class="reviewed-cards"></div>
+  </section>
+  <section id="featured-pilots" aria-labelledby="pilot-heading" hidden>
+   <h3 id="pilot-heading" data-i18n="otherPilotDestinations">Pilotziele · Preisdaten im Aufbau</h3>
+   <div id="pilot-destinations" class="destination-chips"></div>
+  </section>
+  <details id="all-destinations" class="home-more">
+   <summary id="all-destinations-label"></summary>
+   <div id="all-destination-links"></div>
+  </details>
+ </section>
+ <section id="explore" hidden>
+  <div id="stadt-ueberblick" aria-label="Stadt auf einen Blick">
+   <div id="stadt-kennzahlen" class="stadt-kennzahlen" aria-busy="true"></div>
+  </div>
+  <nav id="city-quick-links" class="city-quick-links" aria-label="Preise und Angebote" hidden>
+   <button type="button" data-city-section="dining" data-i18n="cityQuickDining" aria-controls="ziel-essen" aria-pressed="false">Essen</button>
+   <button type="button" data-city-section="prices" data-i18n="cityPrices" aria-controls="ziel-preise" aria-pressed="false">Einkaufen</button>
+   <button type="button" data-city-section="activities" data-i18n="cityQuickActivities" aria-controls="ziel-aktivitaeten" aria-pressed="false">Aktivitäten</button>
+   <button type="button" data-city-section="transport" data-i18n="transport" aria-controls="ziel-transport" aria-pressed="false">Transport</button>
+  </nav>
+  <nav class="city-actions" aria-label="Karte und Community" data-i18n-label="cityActionsNav">
+   <a id="map-link" class="city-action" href="orte.html" data-i18n="map">Orte auf der Karte</a>
+   <a id="city-community" class="city-action" href="community.html" data-i18n="cityCommunity">Fragen &amp; Tipps</a>
+  </nav>
+  <div id="stadt-abschnitte" class="stadt-abschnitte">
+   <section id="ziel-essen" data-tab="dining" hidden></section>
+   <section id="ziel-transport" data-tab="transport" hidden></section>
+   <section id="ziel-preise" data-tab="prices" hidden><details id="stadt-reisekorb" hidden></details></section>
+   <section id="ziel-aktivitaeten" data-tab="activities" hidden></section>
+   <details id="ziel-klima"><summary data-i18n="cityClimate">Klima</summary><div id="klima-inhalt" class="stadt-inhalt"></div></details>
+   <details id="ziel-budget"><summary data-i18n="cityBudget">Reisebudget</summary><div id="budget-inhalt" class="stadt-inhalt"></div></details>
+  </div>
+  <div id="catalog-panel">
+  <div class="toolbar" id="catalog-toolbar"><form class="search" id="catalog-search" role="search"><label id="catalog-search-label" class="sr-only" for="query" data-i18n="query">Artikel oder Anbieter suchen</label><input id="query" type="search" data-i18n-placeholder="queryPlaceholder" placeholder="Was suchst du?" enterkeyhint="search"><button id="catalog-search-submit" type="submit" hidden data-i18n="diningSearchButton">Suchen</button></form><details id="filters"><summary><span data-i18n="catalogFilters">Filter &amp; Währung anpassen</span><span id="filter-count"></span></summary><div class="filter-content"><label id="category-label"><span data-i18n="category">Kategorie</span><select id="category"><option value="food" data-i18n="food">Lebensmittel</option><option value="produce" data-i18n="produce">Obst & Gemüse</option><option value="groceries" data-i18n="groceries">Supermarkt</option><option value="essentials" data-i18n="essentials">Reisebedarf</option><option value="shopping" data-i18n="shopping">Kleidung & Souvenirs</option></select></label><label id="segment-label" hidden><span data-i18n="venueType">Restaurantart</span><select id="segment"><option value="all" data-i18n="all">Alle</option><option value="restaurant" data-i18n="restaurant">Restaurant</option><option value="cafe" data-i18n="cafe">Café</option><option value="takeaway" data-i18n="takeaway">Zum Mitnehmen</option><option value="street" data-i18n="street">Imbiss & Streetfood</option><option value="hotel" data-i18n="hotel">Hotelrestaurant</option><option value="simple" data-i18n="simple">Einfaches Restaurant</option><option value="upscale" data-i18n="upscale">Gehobenes Restaurant</option></select></label><label><span data-i18n="offers">Angebote</span><select id="scope"><option value="nearby" data-i18n="nearby">Region + Online</option><option value="all" data-i18n="countryScope">Ganzes Land</option></select></label><label><span data-i18n="secondCurrency">Zweite Währung</span><select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option></select></label><label><span data-i18n="promotions">Aktionspreise anzeigen</span><input id="promotions" type="checkbox"></label><p id="fx-detail" class="muted"></p><a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer" data-i18n="rateSource">Kursquelle</a><button id="reset-filters" type="button" data-i18n="filtersReset">Filter zurücksetzen</button></div></details></div>
+  <div class="section-heading" id="catalog-heading"><h2 id="list-title" data-i18n="food">Lebensmittel</h2></div>
+  <p id="dining-history" class="nearby-dining-note" hidden></p>
+  <div id="nearby-dining" class="nearby-dining" hidden>
+   <p id="nearby-dining-status" class="nearby-dining-status" role="status" tabindex="-1"></p><div id="nearby-dining-results"></div>
+  </div>
+  <p id="load-status" class="catalog-state" role="status">Preise werden geladen …</p><div id="results"></div><button id="more" type="button" hidden data-i18n="more">Mehr anzeigen</button>
+  <details id="catalog-meta" class="catalog-meta" hidden>
+   <summary data-i18n="catalogMeta">Preisinfos</summary>
+   <p class="data-note" data-i18n="dataNote">Belegte Einzelangebote, noch keine typische Preisspanne. Preise können sich ändern. Details und Quelle beim Angebot.</p>
+   <p id="catalog-online-note" class="data-note" data-i18n="onlinePriceContext" hidden></p>
+   <p id="catalog-conditions" class="data-note catalog-conditions" hidden></p>
+   <p id="context-note" class="muted compact"></p>
+   <p id="rate" class="muted compact" hidden></p>
+   <p id="product-image-note" class="data-note" data-i18n="productImageNote" hidden></p>
+  </details>
+  </div><section id="transport-panel" aria-label="Transport" hidden></section>
+ </section>
+ <div id="app-start" role="status" class="app-skeleton"><span class="sr-only">Interaktive Ansicht wird geladen</span><span class="skeleton-bar" aria-hidden="true"></span><span class="skeleton-bar" aria-hidden="true"></span></div>
+</main>
+<footer class="shell localwink-footer">
+ <div class="footer-links">
+  <a id="notes" href="notizen.html" data-i18n="notes">Meine Notizen</a>
+  <a id="privacy-link" href="datenschutz.html" data-i18n="privacyLink">Impressum &amp; Datenschutz</a>
+  <label class="language-picker"><span class="sr-only" data-i18n="language">Sprache</span><select id="language"><option value="de">Deutsch</option><option value="en">English</option></select></label>
+ </div>
+ <p class="affiliate-footer-note" data-i18n="affiliateFooter">Wenn du über einen gekennzeichneten Partnerlink buchst, kann LocalWink eine Provision erhalten.</p>
+ <details id="standard-design-option" class="footer-layout-option" hidden>
+  <summary data-i18n="priceViewOptions">Ansicht</summary>
+  <small id="standard-design-note">Gleiche Reiseziele, Preise und Quellen im klassischen Layout.</small>
+  <a id="standard-design" href="leicht.html" aria-describedby="standard-design-note">Zur Standardansicht</a>
+ </details>
+ <details class="offline-settings"><summary>Offline-Kopie verwalten</summary><p>Speichere LocalWink vor deiner Reise. Mit JavaScript kannst du die Offline-Kopie hier verwalten. Live-Karten und aktuelle Kurse brauchen Internet.</p></details>
+</footer>
+<script type="module">
+const networkError=error=>error?.name==='TypeError'&&/failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed/i.test(error.message);
+async function start(){
+ if(navigator.onLine!==false){
+  try{await import('./leicht-online.mjs');return;}catch(error){if(!networkError(error))throw error;}
+  try{await import('./leicht-online.mjs?retry=1');return;}catch(error){if(!networkError(error))throw error;}
+ }
+ await import('./leicht.mjs');
+}
+const current=new URL(location.href),retried=current.searchParams.has('__lw_retry');
+current.searchParams.delete('__lw_retry');
+start().then(()=>{
+ if(retried){const loaded=new URL(location.href);loaded.searchParams.delete('__lw_retry');history.replaceState(history.state,'',loaded);}
+}).catch(error=>{
+ console.error('LocalWink failed',error);
+ const n=document.getElementById('app-start');
+ let saved;try{saved=localStorage.getItem('localwink-language-v1');}catch{}
+ const explicit=current.searchParams.get('lang'),language=['de','en'].includes(explicit)?explicit:saved==='en'?'en':'de',en=language==='en';
+ const newer=/does not provide (?:an? )?export named|Importing binding name.*(?:not found|cannot be resolved)/i.test(error?.message);
+ const copy = newer
+  ? (en?'This view needs a newer version. ':'Diese Ansicht benötigt eine neuere Version. ')
+  : (en?'This view could not be loaded. Check your connection. ':'Die Ansicht konnte nicht geladen werden. Prüfe die Verbindung. ');
+ const link=document.createElement('a'),update=new URL('../aktualisieren.html',current);
+ update.searchParams.set('return',current.pathname+current.search+current.hash);
+ link.href=update.href;link.textContent=newer?(en?'Open new version':'Neue Version öffnen'):(en?'Open current version':'Aktuelle Version öffnen');
+ n.hidden=false;n.lang=language;n.replaceChildren(document.createTextNode(copy),link);
+});
+</script>
+<script type="module" src="offline.mjs"></script><script type="module" src="site-nav.mjs"></script></body></html>
